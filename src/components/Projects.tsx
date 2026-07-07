@@ -27,28 +27,30 @@ export default function Projects() {
               ))}
             </div>
 
-            <div className="mt-auto flex gap-4 pt-2 text-sm font-medium">
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-zinc-900 underline underline-offset-4 dark:text-zinc-100"
-                >
-                  Live
-                </a>
-              )}
-              {project.repo && (
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-zinc-900 underline underline-offset-4 dark:text-zinc-100"
-                >
-                  Code
-                </a>
-              )}
-            </div>
+            {(project.link || project.repo) && (
+              <div className="mt-auto flex gap-4 pt-2 text-sm font-medium">
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-900 underline underline-offset-4 dark:text-zinc-100"
+                  >
+                    Live
+                  </a>
+                )}
+                {project.repo && (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-900 underline underline-offset-4 dark:text-zinc-100"
+                  >
+                    Code
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         ))}
       </div>

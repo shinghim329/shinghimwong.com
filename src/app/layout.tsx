@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shinghim Wong",
-  description: "Portfolio of Shinghim Wong",
+  title: "Shing Him Wong | Product Manager",
+  description:
+    "Product Manager with 8+ years turning business needs into clear product scope, delivery plans, and shipped B2B SaaS software across ERP, POS, WMS, logistics, and fintech.",
 };
 
 export default function RootLayout({

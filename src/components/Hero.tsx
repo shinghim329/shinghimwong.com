@@ -17,15 +17,31 @@ export default function Hero() {
         <p className="mt-2 text-lg text-zinc-600 dark:text-zinc-400">
           {profile.title}
         </p>
+        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-500">
+          {profile.location}
+        </p>
       </div>
 
       <p className="max-w-2xl text-zinc-700 dark:text-zinc-300">
         {profile.bio}
       </p>
 
+      <div className="flex flex-wrap gap-2">
+        {profile.skills.map((skill) => (
+          <span
+            key={skill}
+            className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+          >
+            {skill}
+          </span>
+        ))}
+      </div>
+
       <div className="flex flex-wrap gap-3">
         <a
           href={profile.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-black dark:hover:bg-zinc-300"
         >
           Download Resume
