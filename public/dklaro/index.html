@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dklaro — Get Paid Redesign</title>
+<style>
+  :root {
+    --bg: #f6f5ef;
+    --surface: #ffffff;
+    --surface-2: #eeece2;
+    --ink: #1e241f;
+    --ink-muted: #5d6a60;
+    --ink-faint: #8b9690;
+    --border: #e2e0d3;
+    --accent: #4f9e77;
+    --accent-strong: #2f6f52;
+    --accent-soft: #e3f1e9;
+    --warn: #c17a3a;
+    --warn-soft: #f5e9da;
+    --shadow: rgba(30, 36, 31, 0.10);
+    --phone-bezel: #20261f;
+    --font-display: ui-rounded, "SF Pro Rounded", "Segoe UI Rounded", "Varela Round", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131712;
+      --surface: #1b211b;
+      --surface-2: #222922;
+      --ink: #eceee8;
+      --ink-muted: #9caa9f;
+      --ink-faint: #6d7a71;
+      --border: #2b332a;
+      --accent: #5fb98a;
+      --accent-strong: #83d4a8;
+      --accent-soft: #22322a;
+      --warn: #e0985c;
+      --warn-soft: #332619;
+      --shadow: rgba(0, 0, 0, 0.45);
+      --phone-bezel: #05100a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131712;
+    --surface: #1b211b;
+    --surface-2: #222922;
+    --ink: #eceee8;
+    --ink-muted: #9caa9f;
+    --ink-faint: #6d7a71;
+    --border: #2b332a;
+    --accent: #5fb98a;
+    --accent-strong: #83d4a8;
+    --accent-soft: #22322a;
+    --warn: #e0985c;
+    --warn-soft: #332619;
+    --shadow: rgba(0, 0, 0, 0.45);
+    --phone-bezel: #05100a;
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f5ef;
+    --surface: #ffffff;
+    --surface-2: #eeece2;
+    --ink: #1e241f;
+    --ink-muted: #5d6a60;
+    --ink-faint: #8b9690;
+    --border: #e2e0d3;
+    --accent: #4f9e77;
+    --accent-strong: #2f6f52;
+    --accent-soft: #e3f1e9;
+    --warn: #c17a3a;
+    --warn-soft: #f5e9da;
+    --shadow: rgba(30, 36, 31, 0.10);
+    --phone-bezel: #20261f;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent-soft); color: var(--accent-strong); }
+  a { color: inherit; }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; padding: 32px 20px 64px; gap: 40px; }
+  }
+
+  /* ---------- Left rail ---------- */
+  .rail { position: sticky; top: 32px; }
+  @media (max-width: 900px) { .rail { position: static; } }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.4vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+  h1 .brand-dot { color: var(--accent); }
+
+  .lede {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0 0 26px;
+    max-width: 42ch;
+  }
+
+  .metric-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .metric-chip {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+  .metric-chip .from { font-size: 12.5px; color: var(--ink-faint); text-decoration: line-through; }
+  .metric-chip .to { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--accent-strong); }
+  .metric-chip .label { font-size: 12px; color: var(--ink-muted); }
+
+  .persona-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+  .persona-block h2 {
+    font-family: var(--font-display);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-faint);
+    margin: 0 0 12px;
+  }
+  .persona-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .persona-btn {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .persona-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-strong);
+  }
+  .persona-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .persona-copy { font-size: 13px; line-height: 1.55; color: var(--ink-muted); margin: 0; }
+  .persona-copy strong { color: var(--ink); }
+
+  .roadmap { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .roadmap li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
+  }
+  .roadmap li:first-child { border-top: none; }
+  .roadmap .node {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--border);
+    margin-top: 2px;
+    position: relative;
+  }
+  .roadmap li.active .node { border-color: var(--accent); background: var(--accent-soft); }
+  .roadmap li.active .node::after {
+    content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent);
+  }
+  .roadmap .rtitle { font-size: 13.5px; font-weight: 600; color: var(--ink); display: flex; gap: 8px; align-items: baseline; }
+  .roadmap .rtag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-faint); text-transform: uppercase; }
+  .roadmap .rdesc { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; line-height: 1.45; }
+
+  /* ---------- Stage ---------- */
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(300px, 340px) 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .stage { grid-template-columns: 1fr; justify-items: center; }
+  }
+
+  .phone-wrap { display: flex; justify-content: center; }
+  .phone {
+    width: 300px;
+    height: 620px;
+    background: var(--phone-bezel);
+    border-radius: 42px;
+    padding: 12px;
+    box-shadow: 0 24px 48px -18px var(--shadow), 0 2px 8px var(--shadow);
+  }
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--surface);
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .notch {
+    position: absolute;
+    top: 10px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 20px;
+    background: var(--phone-bezel);
+    border-radius: 12px;
+    z-index: 5;
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 18px 18px;
+    opacity: 0;
+    transform: translateX(16px);
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+  .screen.is-active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .screen { transition: none; }
+  }
+
+  .screen-body { flex: 1; overflow-y: auto; }
+  .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .greeting { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+  .greeting span { color: var(--accent-strong); }
+  .avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 12px; font-weight: 700;
+  }
+
+  .balance-card {
+    margin-top: 16px;
+    background: linear-gradient(155deg, var(--accent-soft), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px 16px;
+  }
+  .balance-card .bl-label { font-size: 12px; color: var(--ink-muted); margin-bottom: 4px; }
+  .balance-card .bl-amount {
+    font-family: var(--font-display); font-weight: 700; font-size: 26px;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+  }
+  .balance-card .bl-sub { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
+
+  .home-actions { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .action-secondary {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 13.5px; font-weight: 600; color: var(--ink-muted);
+  }
+  .action-secondary .ic { color: var(--ink-faint); flex-shrink: 0; }
+  .action-secondary .phase-tag {
+    margin-left: auto;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--ink-faint); background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px 7px; text-transform: uppercase;
+  }
+
+  .cta-dock { padding: 12px 18px 22px; }
+  .btn-primary {
+    width: 100%;
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 700;
+    background: var(--accent-strong);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 15px 18px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -8px var(--accent-strong);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .screen-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+  .back-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink-muted);
+  }
+  .back-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .screen-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+
+  .field { margin-top: 16px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-muted); margin-bottom: 6px; }
+  .field input {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 15px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .field input:focus-visible, .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .field.amount input { font-family: var(--font-display); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .field .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .field .chip {
+    font-size: 11.5px; padding: 5px 10px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-muted); cursor: pointer;
+  }
+  .field .chip:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+  .auto-line {
+    margin-top: 16px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--ink-faint);
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .auto-line .ic { color: var(--accent); flex-shrink: 0; }
+  .auto-line b { color: var(--ink-muted); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  .disclosure { margin-top: 14px; }
+  .disclosure summary {
+    list-style: none; cursor: pointer;
+    font-size: 12.5px; font-weight: 600; color: var(--accent-strong);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .disclosure summary::-webkit-details-marker { display: none; }
+  .disclosure summary .plus { transition: transform 0.15s ease; }
+  .disclosure[open] summary .plus { transform: rotate(45deg); }
+  .disclosure-body {
+    margin-top: 10px; padding: 12px; background: var(--surface-2);
+    border-radius: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .disclosure-body .field { margin-top: 0; }
+  .disclosure-body .mini-note { font-size: 11.5px; color: var(--ink-faint); line-height: 1.4; }
+
+  /* confirmation */
+  .confirm-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 22px; }
+  .check-badge {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent-strong);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .confirm-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+  .confirm-sub { font-size: 13px; color: var(--ink-muted); line-height: 1.5; max-width: 22ch; margin-bottom: 18px; }
+  .confirm-card {
+    width: 100%; background: var(--surface-2); border-radius: 14px; padding: 14px 16px;
+    text-align: left; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;
+  }
+  .confirm-row { display: flex; justify-content: space-between; font-size: 13px; }
+  .confirm-row .k { color: var(--ink-faint); }
+  .confirm-row .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .confirm-row.total .v { color: var(--accent-strong); font-family: var(--font-display); font-size: 16px; }
+  .confirm-actions { display: flex; gap: 8px; width: 100%; }
+  .btn-ghost {
+    flex: 1; font-family: var(--font-body); font-size: 13px; font-weight: 600;
+    padding: 11px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--ink-muted); cursor: pointer;
+  }
+  .btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn-ghost.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+
+  /* ---------- Comparison strip ---------- */
+  .compare {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px 24px;
+    box-shadow: 0 1px 2px var(--shadow);
+  }
+  .compare h3 {
+    font-family: var(--font-display); font-size: 15px; margin: 0 0 4px;
+  }
+  .compare .compare-sub { font-size: 12.5px; color: var(--ink-muted); margin: 0 0 18px; }
+  .compare-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 520px) { .compare-cols { grid-template-columns: 1fr; } }
+  .compare-col h4 {
+    font-family: var(--font-display); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+    margin: 0 0 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .compare-col.old h4 { color: var(--warn); }
+  .compare-col.new h4 { color: var(--accent-strong); }
+  .step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .step-list li { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; line-height: 1.4; }
+  .step-num {
+    flex-shrink: 0; width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; margin-top: 1px;
+  }
+  .old .step-num { background: var(--warn-soft); color: var(--warn); }
+  .new .step-num { background: var(--accent-soft); color: var(--accent-strong); }
+  .old li { color: var(--ink-muted); }
+  .new li { color: var(--ink); font-weight: 500; }
+
+  .compare-foot {
+    margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; gap: 22px; flex-wrap: wrap;
+  }
+  .compare-stat { }
+  .compare-stat .num { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--accent-strong); }
+  .compare-stat .num small { font-size: 12px; color: var(--ink-faint); font-weight: 600; }
+  .compare-stat .lbl { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+
+  .north-star {
+    margin-top: 28px;
+    border-radius: 20px;
+    padding: 20px 22px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+  }
+  .north-star .ns-label {
+    font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--accent-strong); margin-bottom: 8px; display: block;
+  }
+  .north-star p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="rail">
+    <p class="eyebrow"><span class="dot"></span>Phase 1 Prototype</p>
+    <h1>Get Paid, not lost&nbsp;in&nbsp;the&nbsp;menu<span class="brand-dot">.</span></h1>
+    <p class="lede">A working mockup of the redesigned Dklaro invoice flow — built from the current product and the persona research in the proposal, for a first look ahead of the CEO review.</p>
+
+    <div class="metric-row">
+      <div class="metric-chip"><span class="from">9+ clicks</span><span class="to">→ 3 taps</span></div>
+      <div class="metric-chip"><span class="from">3 pages</span><span class="to">→ 1 screen</span></div>
+      <div class="metric-chip"><span class="from">0 mobile</span><span class="to">→ mobile‑first</span></div>
+    </div>
+
+    <div class="persona-block">
+      <h2>View the flow as</h2>
+      <div class="persona-switch" role="group" aria-label="Choose a persona">
+        <button class="persona-btn" id="persona-cleaner" aria-pressed="true" data-persona="cleaner">Cleaning Pro</button>
+        <button class="persona-btn" id="persona-handyman" aria-pressed="false" data-persona="handyman">Handyman</button>
+      </div>
+      <p class="persona-copy" id="persona-copy">
+        <strong>40, US, sole proprietor.</strong> Works from her phone, comfortable with messaging apps — not accounting software. VAT fields and registry codes make her freeze.
+      </p>
+    </div>
+
+    <ul class="roadmap">
+      <li class="active">
+        <span class="node"></span>
+        <div>
+          <div class="rtitle">Phase 1 <span class="rtag">Weeks 1–6</span></div>
+          <div class="rdesc">Get Paid in 3 taps — this prototype. One screen, plain English, smart defaults.</div>
+        </div>
+      </li>
+      <li>
+        <span class="node"></span>
+        <div>
+          <div class="rtitle">Phase 2 <span class="rtag">Weeks 7–12</span></div>
+          <div class="rdesc">Mobile‑first capture — receipt photos, expense logging, a 3‑action home screen.</div>
+        </div>
+      </li>
+      <li>
+        <span class="node"></span>
+        <div>
+          <div class="rtitle">Phase 3 <span class="rtag">Weeks 13–20</span></div>
+          <div class="rdesc">Tax done for you — plain‑language VAT totals and guided reconciliation.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="stage">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="notch"></div>
+
+            <!-- HOME -->
+            <div class="screen is-active" id="screen-home">
+              <div class="screen-body">
+                <div class="app-header">
+                  <div class="greeting">Hey <span>Shing</span> 👋</div>
+                  <div class="avatar">S</div>
+                </div>
+                <div class="balance-card">
+                  <div class="bl-label">Waiting to be paid</div>
+                  <div class="bl-amount" id="home-balance">$40.00</div>
+                  <div class="bl-sub" id="home-balance-sub">1 invoice · Navy Studio OÜ</div>
+                </div>
+                <div class="home-actions">
+                  <div class="action-secondary">
+                    <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>
+                    Log Expense
+                    <span class="phase-tag">Phase 2</span>
+                  </div>
+                  <div class="action-secondary">
+                    <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                    Unpaid Invoices
+                    <span class="phase-tag">Phase 2</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cta-dock">
+                <button class="btn-primary" data-goto="form">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                  Get Paid
+                </button>
+              </div>
+            </div>
+
+            <!-- FORM -->
+            <div class="screen" id="screen-form">
+              <div class="screen-body">
+                <div class="screen-title-row">
+                  <button class="back-btn" data-goto="home" aria-label="Back">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <div class="screen-title">Get Paid</div>
+                </div>
+
+                <div class="field">
+                  <label for="f-who">Who hired you?</label>
+                  <input id="f-who" type="text" value="Mary Coleman" />
+                  <div class="chips">
+                    <span class="chip" data-fill-who="ABC Abiteenused OÜ">ABC Abiteenused OÜ</span>
+                    <span class="chip" data-fill-who="Navy Studio OÜ">Navy Studio OÜ</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="f-what">What did you do?</label>
+                  <input id="f-what" type="text" value="Cleaned the apartment" />
+                </div>
+
+                <div class="field amount">
+                  <label for="f-amount">How much?</label>
+                  <input id="f-amount" type="text" inputmode="decimal" value="$120.00" />
+                </div>
+
+                <div class="auto-line">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+                  Invoice <b>#DK‑0003</b> · sent today · due <b>Aug 9</b>
+                </div>
+
+                <details class="disclosure">
+                  <summary><span class="plus">+</span> Add VAT or business details</summary>
+                  <div class="disclosure-body">
+                    <div class="field">
+                      <label for="f-vat">VAT rate</label>
+                      <input id="f-vat" type="text" placeholder="Not registered — leave blank" />
+                    </div>
+                    <div class="field">
+                      <label for="f-reg">Registry code</label>
+                      <input id="f-reg" type="text" placeholder="Optional for sole traders" />
+                    </div>
+                    <p class="mini-note">Hidden by default — most sole traders never need these. Nothing here is required to send.</p>
+                  </div>
+                </details>
+              </div>
+              <div class="cta-dock">
+                <button class="btn-primary" data-goto="confirm">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                  Send
+                </button>
+              </div>
+            </div>
+
+            <!-- CONFIRM -->
+            <div class="screen" id="screen-confirm">
+              <div class="screen-body confirm-wrap">
+                <div class="check-badge">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </div>
+                <div class="confirm-title">Sent to <span id="confirm-name">Mary Coleman</span></div>
+                <p class="confirm-sub">She'll get an invoice by email in a moment. No draft, no extra step.</p>
+                <div class="confirm-card">
+                  <div class="confirm-row"><span class="k">Invoice</span><span class="v">#DK‑0003</span></div>
+                  <div class="confirm-row"><span class="k">For</span><span class="v" id="confirm-what">Cleaned the apartment</span></div>
+                  <div class="confirm-row"><span class="k">Due</span><span class="v">Aug 9, 2026</span></div>
+                  <div class="confirm-row total"><span class="k">Total</span><span class="v" id="confirm-amount">$120.00</span></div>
+                </div>
+                <div class="confirm-actions">
+                  <button class="btn-ghost" data-goto="home">Done</button>
+                  <button class="btn-ghost primary" data-goto="form">Send another</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="compare">
+        <h3>Today vs. the proposed flow</h3>
+        <p class="compare-sub">Same job — sending one invoice to get paid.</p>
+        <div class="compare-cols">
+          <div class="compare-col old">
+            <h4>Today · 9 steps, 3 pages</h4>
+            <ol class="step-list">
+              <li><span class="step-num">1</span>Open Sales Invoices in the sidebar</li>
+              <li><span class="step-num">2</span>Click New Invoice, page reloads</li>
+              <li><span class="step-num">3</span>Pick a client or open the add‑client modal</li>
+              <li><span class="step-num">4</span>Set the invoice date manually</li>
+              <li><span class="step-num">5</span>Add a service "item" line</li>
+              <li><span class="step-num">6</span>Enter qty, price, and a VAT rate</li>
+              <li><span class="step-num">7</span>Save — becomes a Draft, not sent</li>
+              <li><span class="step-num">8</span>Find the row, open the "…" menu</li>
+              <li><span class="step-num">9</span>Click Send in a confirmation modal</li>
+            </ol>
+          </div>
+          <div class="compare-col new">
+            <h4>Proposed · 3 taps, 1 screen</h4>
+            <ol class="step-list">
+              <li><span class="step-num">1</span>Tap the always‑visible Get Paid button</li>
+              <li><span class="step-num">2</span>Who hired you? What did you do? How much?</li>
+              <li><span class="step-num">3</span>Tap Send — numbered, emailed, done</li>
+            </ol>
+          </div>
+        </div>
+        <div class="compare-foot">
+          <div class="compare-stat"><div class="num">&lt;60<small>s</small></div><div class="lbl">target time to send</div></div>
+          <div class="compare-stat"><div class="num">0</div><div class="lbl">draft states to misread as "sent"</div></div>
+          <div class="compare-stat"><div class="num">1</div><div class="lbl">pain point solved first</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="north-star">
+      <span class="ns-label">North Star</span>
+      <p>A 40‑year‑old cleaning professional who has never used accounting software should be able to send her first invoice within 5 minutes of signing up — on her phone, without reading any instructions. If she can't, we haven't solved the problem.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function goTo(name) {
+    document.querySelectorAll('.screen').forEach(function (el) { el.classList.remove('is-active'); });
+    document.getElementById('screen-' + name).classList.add('is-active');
+  }
+
+  function fillWho(name) {
+    document.getElementById('f-who').value = name;
+  }
+
+  document.querySelectorAll('[data-goto]').forEach(function (el) {
+    el.addEventListener('click', function () { goTo(el.getAttribute('data-goto')); });
+  });
+
+  document.querySelectorAll('[data-fill-who]').forEach(function (el) {
+    el.addEventListener('click', function () { fillWho(el.getAttribute('data-fill-who')); });
+  });
+
+  document.querySelectorAll('[data-persona]').forEach(function (el) {
+    el.addEventListener('click', function () { setPersona(el.getAttribute('data-persona')); });
+  });
+
+  var EUR = '€';
+  var MDASH = '—';
+  var UUML = 'Ü';
+  var EACUTE = 'é';
+
+  var personas = {
+    cleaner: {
+      who: 'Mary Coleman',
+      what: 'Cleaned the apartment',
+      amount: '$120.00',
+      balance: '$40.00',
+      balanceSub: '1 invoice ' + MDASH + ' Navy Studio O' + UUML,
+      copy: '<strong>40, US, sole proprietor.</strong> Works from her phone, comfortable with messaging apps ' + MDASH + ' not accounting software. VAT fields and registry codes make her freeze.'
+    },
+    handyman: {
+      who: 'Peetri Caf' + EACUTE + ' O' + UUML,
+      what: 'Fixed the leaking faucet',
+      amount: EUR + '85.00',
+      balance: EUR + '0.00',
+      balanceSub: 'All invoices paid up',
+      copy: '<strong>40, EE, sole trader.</strong> On the road all day, expects e-invoice support for B2B clients. Re-enters every line item by hand today ' + MDASH + ' receipts pile up before he can log them.'
+    }
+  };
+
+  function setPersona(key) {
+    var p = personas[key];
+    document.getElementById('f-who').value = p.who;
+    document.getElementById('f-what').value = p.what;
+    document.getElementById('f-amount').value = p.amount;
+    document.getElementById('home-balance').textContent = p.balance;
+    document.getElementById('home-balance-sub').textContent = p.balanceSub;
+    document.getElementById('confirm-name').textContent = p.who;
+    document.getElementById('confirm-what').textContent = p.what;
+    document.getElementById('confirm-amount').textContent = p.amount;
+    document.getElementById('persona-copy').innerHTML = p.copy;
+    document.getElementById('persona-cleaner').setAttribute('aria-pressed', key === 'cleaner');
+    document.getElementById('persona-handyman').setAttribute('aria-pressed', key === 'handyman');
+    goTo('home');
+  }
+</script>
+
+</body>
+</html>

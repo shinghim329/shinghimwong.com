@@ -47,6 +47,13 @@ export const projects: Project[] = [
       "A JIRA-like internal work management platform. Defined dashboard concepts for active, deadline-approaching, and aging tickets, and designed permission structures across Admin, Manager, User, and Support Trainee roles.",
     tags: ["Workflow PM", "Permissions", "Dashboards", "UX Clarity"],
   },
+  {
+    title: "Dklaro — Get Paid Redesign",
+    description:
+      "An interactive Phase 1 prototype for Dklaro, an invoice automation platform for small businesses. Redesigns the invoice flow from 9 steps across 3 pages down to 3 taps on 1 screen, based on persona research and a walkthrough of the live product.",
+    tags: ["Product Advisory", "UX Redesign", "Prototype", "Fintech"],
+    link: "/dklaro/",
+  },
 ];
 
 export type ExperienceItem = {
