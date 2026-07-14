@@ -8,6 +8,7 @@ const links = [
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
+  { href: "/dklaro/", label: "Dklaro Prototype", external: true },
 ];
 
 export default function Nav() {
@@ -25,6 +26,8 @@ export default function Nav() {
             <li key={link.href}>
               <a
                 href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
                 className="text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
               >
                 {link.label}
@@ -50,6 +53,8 @@ export default function Nav() {
             <li key={link.href}>
               <a
                 href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
                 onClick={() => setOpen(false)}
                 className="block py-2 text-zinc-600 dark:text-zinc-400"
               >
